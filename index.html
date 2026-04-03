@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCasa — Gift Studio Portal System</title>
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F0F2F5;color:#111827;font-size:14px;line-height:1.5}
+
+/* ── NAV ──────────────────────────────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#2C3E6B;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.nav-brand{font-size:18px;font-weight:700;color:#fff;letter-spacing:.02em}
+.nav-brand span{color:#D4890A}
+.nav-links{display:flex;gap:6px}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:12px;font-weight:500;padding:6px 12px;border-radius:20px;transition:all .15s}
+.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.15);color:#fff}
+.nav-badge{background:#1A7A5E;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:4px}
+
+/* ── HERO ─────────────────────────────────────────────────────────────────── */
+.hero{background:linear-gradient(135deg,#2C3E6B 0%,#1a2e4a 60%,#1A7A5E 100%);padding:120px 24px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;max-width:800px;margin:0 auto}
+.hero-tag{display:inline-block;background:rgba(212,137,10,.2);border:1px solid rgba(212,137,10,.4);color:#D4890A;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:clamp(32px,5vw,58px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px;letter-spacing:-.02em}
+.hero h1 span{color:#D4890A}
+.hero-sub{font-size:clamp(14px,2vw,18px);color:rgba(255,255,255,.7);max-width:580px;margin:0 auto 36px;line-height:1.6}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:36px;font-weight:800;color:#fff;line-height:1}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#1A7A5E;color:#fff;padding:13px 28px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;transition:all .15s;border:none;cursor:pointer;display:inline-block}
+.btn-primary:hover{background:#16694f;transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,122,94,.4)}
+.btn-sec{background:rgba(255,255,255,.1);color:#fff;padding:13px 28px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:all .15s;border:1px solid rgba(255,255,255,.2);display:inline-block}
+.btn-sec:hover{background:rgba(255,255,255,.18)}
+
+/* ── SECTION ──────────────────────────────────────────────────────────────── */
+.section{padding:72px 24px;max-width:1200px;margin:0 auto}
+.section-title{font-size:clamp(24px,3vw,36px);font-weight:800;color:#111827;margin-bottom:8px;letter-spacing:-.02em}
+.section-sub{font-size:16px;color:#6B7280;margin-bottom:48px;max-width:520px}
+
+/* ── PORTAL OVERVIEW CARDS ────────────────────────────────────────────────── */
+.portals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:60px}
+.portal-card{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:28px;transition:all .2s;cursor:pointer;text-decoration:none;display:block}
+.portal-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.1);border-color:#1A7A5E}
+.portal-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.portal-card h3{font-size:16px;font-weight:700;color:#111827;margin-bottom:6px}
+.portal-card p{font-size:13px;color:#6B7280;line-height:1.5;margin-bottom:14px}
+.portal-screens-count{font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px}
+
+/* ── FLOW DIAGRAM ─────────────────────────────────────────────────────────── */
+.flow-section{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:40px;margin-bottom:60px;overflow-x:auto}
+.flow-title{font-size:18px;font-weight:700;color:#111827;margin-bottom:28px}
+.flow-steps{display:flex;align-items:flex-start;gap:0;min-width:800px}
+.flow-step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.flow-step:not(:last-child)::after{content:'→';position:absolute;top:18px;right:-12px;font-size:20px;color:#D1D5DB;z-index:2;font-weight:300}
+.flow-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;margin-bottom:8px;flex-shrink:0}
+.flow-label{font-size:10px;text-align:center;color:#6B7280;line-height:1.3;max-width:72px}
+.flow-label strong{display:block;color:#111827;font-size:11px;margin-bottom:2px}
+
+/* ── SCREEN VIEWER ────────────────────────────────────────────────────────── */
+.screens-section{padding:0 24px 72px;max-width:1200px;margin:0 auto}
+.portal-group{margin-bottom:60px}
+.portal-group-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid #E5E7EB}
+.portal-group-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.portal-group-title{font-size:20px;font-weight:800;color:#111827}
+.portal-group-sub{font-size:12px;color:#6B7280;margin-top:2px}
+.screens-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+
+/* ── SCREEN CARD ──────────────────────────────────────────────────────────── */
+.screen-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;transition:all .2s;cursor:pointer}
+.screen-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.1);border-color:#1A7A5E}
+.screen-preview{position:relative;background:#F0F2F5;overflow:hidden;height:200px}
+.screen-preview iframe{width:200%;height:200%;transform:scale(.5);transform-origin:top left;pointer-events:none;border:none}
+.screen-preview .preview-overlay{position:absolute;inset:0;background:transparent}
+.screen-badge{position:absolute;top:10px;left:10px;background:#2C3E6B;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
+.screen-expand{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);color:#2C3E6B;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;opacity:0;transition:opacity .15s}
+.screen-card:hover .screen-expand{opacity:1}
+.screen-info{padding:16px}
+.screen-info h4{font-size:14px;font-weight:700;color:#111827;margin-bottom:4px}
+.screen-info p{font-size:11px;color:#6B7280;line-height:1.4;margin-bottom:10px}
+.screen-meta{display:flex;gap:6px;flex-wrap:wrap}
+.meta-tag{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:600}
+
+/* ── MODAL ────────────────────────────────────────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:1100px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-header{padding:16px 20px;border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:#2C3E6B}
+.modal-title{font-size:16px;font-weight:700;color:#fff}
+.modal-meta{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px}
+.modal-close{background:rgba(255,255,255,.15);border:none;color:#fff;font-size:18px;cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0}
+.modal-close:hover{background:rgba(255,255,255,.3)}
+.modal-body{flex:1;overflow:auto;padding:0}
+.modal-iframe{width:100%;height:600px;border:none}
+.modal-footer{padding:12px 20px;border-top:1px solid #E5E7EB;display:flex;gap:10px;justify-content:flex-end;background:#F9FAFB;flex-shrink:0}
+.modal-nav{display:flex;gap:8px}
+.modal-nav button{background:#F3F4F6;border:1px solid #E5E7EB;color:#374151;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.modal-nav button:hover{background:#E5E7EB}
+
+/* ── ROLES TABLE ──────────────────────────────────────────────────────────── */
+.roles-table-wrap{overflow-x:auto;margin-bottom:60px}
+.roles-table{width:100%;border-collapse:collapse;font-size:13px}
+.roles-table th{background:#2C3E6B;color:#fff;padding:10px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.roles-table td{padding:10px 14px;border-bottom:1px solid #F3F4F6;vertical-align:top}
+.roles-table tr:nth-child(even) td{background:#F9FAFB}
+.roles-table tr:hover td{background:#EEF6F2}
+.role-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap}
+
+/* ── STATUS CHIPS ─────────────────────────────────────────────────────────── */
+.status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:60px}
+.status-card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:16px}
+.status-card h4{font-size:13px;font-weight:700;color:#111827;margin-bottom:10px}
+.status-chips{display:flex;flex-direction:column;gap:5px}
+.chip{font-size:11px;padding:3px 9px;border-radius:8px;font-weight:600;display:inline-block;width:fit-content}
+.chip-grn{background:#D1FAE5;color:#065F46}
+.chip-amb{background:#FEF3C7;color:#92400E}
+.chip-blue{background:#DBEAFE;color:#1E40AF}
+.chip-red{background:#FEE2E2;color:#991B1B}
+.chip-grey{background:#F3F4F6;color:#6B7280}
+.chip-pur{background:#EDE9FE;color:#5B21B6}
+.chip-navy{background:#EEF2F8;color:#2C3E6B}
+
+/* ── NEXT STEPS ───────────────────────────────────────────────────────────── */
+.steps-section{background:linear-gradient(135deg,#2C3E6B 0%,#1A7A5E 100%);padding:72px 24px;margin-top:60px}
+.steps-inner{max-width:900px;margin:0 auto}
+.steps-title{font-size:32px;font-weight:800;color:#fff;margin-bottom:8px}
+.steps-sub{font-size:16px;color:rgba(255,255,255,.7);margin-bottom:48px}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.step-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:24px;backdrop-filter:blur(10px)}
+.step-num{font-size:32px;font-weight:800;color:rgba(255,255,255,.3);line-height:1;margin-bottom:8px}
+.step-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.step-desc{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5}
+.step-tool{margin-top:10px;background:rgba(255,255,255,.15);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;display:inline-block}
+
+/* ── FOOTER ───────────────────────────────────────────────────────────────── */
+footer{background:#1a1a2e;padding:40px 24px;text-align:center}
+footer p{color:rgba(255,255,255,.4);font-size:12px;line-height:1.8}
+footer strong{color:rgba(255,255,255,.7)}
+
+/* ── UTILITIES ────────────────────────────────────────────────────────────── */
+.text-grn{color:#1A7A5E}
+.text-amb{color:#D4890A}
+.mt-8{margin-top:8px}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero-stats{gap:16px}
+  .flow-steps{min-width:600px}
+  .screens-grid{grid-template-columns:1fr}
+  .modal-iframe{height:400px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">RCasa <span>·</span> Gift Studio Portal</div>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#flow">Flow</a>
+    <a href="#screens">Screens <span class="nav-badge">16</span></a>
+    <a href="#roles">Roles</a>
+    <a href="#statuses">Statuses</a>
+    <a href="#nextsteps">Build guide</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Product Blueprint · April 2026</div>
+    <h1>Gift Studio by <span>RCasa</span><br>Portal System</h1>
+    <p class="hero-sub">Complete portal design across three interconnected systems — Backend CRM, Procurement, and Client Portal. 16 screens. Every field, flow, and rule documented.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">16</div><div class="hero-stat-label">Screens designed</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Portals</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">9</div><div class="hero-stat-label">User roles</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">22</div><div class="hero-stat-label">Email templates</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#screens" class="btn-primary">View all 16 screens →</a>
+      <a href="#nextsteps" class="btn-sec">How to build this</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<div class="section" id="overview">
+  <div class="section-title">Three portals. One system.</div>
+  <div class="section-sub">Every portal serves a different audience but shares the same data backbone.</div>
+
+  <div class="portals-grid">
+    <a href="#backend-portal" class="portal-card">
+      <div class="portal-icon" style="background:#EEF2F8">🏢</div>
+      <h3>Gift Studio Backend Portal</h3>
+      <p>The team's operating system. CRM, order pipeline, pricing, collections, offerings, and all communications in one place.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="portal-screens-count" style="background:#EEF2F8;color:#2C3E6B">11 screens</span>
+        <span class="portal-screens-count" style="background:#D1FAE5;color:#065F46">Phase 1A — Build first</span>
+      </div>
+    </a>
+    <a href="#procurement-portal" class="portal-card">
+      <div class="portal-icon" style="background:#FEF9EF">📦</div>
+      <h3>Samples & Procurement Portal</h3>
+      <p>Vendor KYC management, sample tracking, purchase orders, and the QC goods receipt inspection form.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="portal-screens-count" style="background:#FEF9EF;color:#854F0B">3 screens</span>
+        <span class="portal-screens-count" style="background:#FEF3C7;color:#92400E">Phase 1B</span>
+      </div>
+    </a>
+    <a href="#customer-portal" class="portal-card">
+      <div class="portal-icon" style="background:#ECFDF5">👤</div>
+      <h3>Customer Portal (B2B)</h3>
+      <p>Client-facing. Corporate buyers track their orders live, download invoices, and submit new gifting enquiries.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="portal-screens-count" style="background:#ECFDF5;color:#065F46">1 screen</span>
+        <span class="portal-screens-count" style="background:#DBEAFE;color:#1E40AF">Phase 2</span>
+      </div>
+    </a>
+    <a href="#launch-module" class="portal-card">
+      <div class="portal-icon" style="background:#EDE9FE">🚀</div>
+      <h3>Product Launch Pipeline</h3>
+      <p>9-stage pipeline from idea to live listing. Competitor research, per-channel content, founder approval gate.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="portal-screens-count" style="background:#EDE9FE;color:#5B21B6">1 screen</span>
+        <span class="portal-screens-count" style="background:#DBEAFE;color:#1E40AF">Phase 2</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FLOW DIAGRAM -->
+<div class="section" id="flow" style="padding-top:0">
+  <div class="section-title">How an order flows through the system</div>
+  <div class="section-sub">From the first enquiry to payment collected — every step enforced.</div>
+
+  <div class="flow-section">
+    <div class="flow-title">Backend Portal — Order lifecycle (9 mandatory stages)</div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-dot" style="background:#6B7280">1</div><div class="flow-label"><strong>Query received</strong>Prospect logs in CRM</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#2563EB">2</div><div class="flow-label"><strong>Brief sent</strong>Catalogue shared</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#7C3AED">3</div><div class="flow-label"><strong>Offering sent</strong>PDF generated</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#D4890A">4</div><div class="flow-label"><strong>PI accepted</strong>Advance received ✓</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#D4890A">5</div><div class="flow-label"><strong>Execution</strong>Tasks + POs confirmed</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#DC2626">6</div><div class="flow-label"><strong>Dispatch ready</strong>Address confirmed ✓</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#1A7A5E">7</div><div class="flow-label"><strong>Dispatched</strong>Invoice sent ✓</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#1A7A5E">8</div><div class="flow-label"><strong>Review</strong>Feedback + logo</div></div>
+      <div class="flow-step"><div class="flow-dot" style="background:#065F46">9</div><div class="flow-label"><strong>Collected</strong>Full payment ✓</div></div>
+    </div>
+  </div>
+
+  <div class="flow-section" style="margin-bottom:0">
+    <div class="flow-title">How the three portals connect</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+      <div style="background:#F9FAFB;border-radius:10px;padding:16px">
+        <div style="font-size:12px;font-weight:700;color:#2C3E6B;margin-bottom:8px">📤 Backend → Customer Portal</div>
+        <div style="font-size:12px;color:#6B7280;line-height:1.6">When rep advances an order stage, client portal updates in &lt;60 seconds. Tax invoices auto-appear in client's document vault on generation.</div>
+      </div>
+      <div style="background:#F9FAFB;border-radius:10px;padding:16px">
+        <div style="font-size:12px;font-weight:700;color:#2C3E6B;margin-bottom:8px">📥 Customer Portal → Backend</div>
+        <div style="font-size:12px;color:#6B7280;line-height:1.6">Gifting enquiry submitted by client automatically creates a new prospect/query record in the backend portal. Assigned to the client's rep.</div>
+      </div>
+      <div style="background:#F9FAFB;border-radius:10px;padding:16px">
+        <div style="font-size:12px;font-weight:700;color:#2C3E6B;margin-bottom:8px">🔄 Procurement ↔ Backend</div>
+        <div style="font-size:12px;color:#6B7280;line-height:1.6">PO raised from backend order links to procurement portal. QC rejection auto-alerts the BD Exec. Sample approval triggers product launch pipeline.</div>
+      </div>
+      <div style="background:#F9FAFB;border-radius:10px;padding:16px">
+        <div style="font-size:12px;font-weight:700;color:#2C3E6B;margin-bottom:8px">🚫 Hard gates</div>
+        <div style="font-size:12px;color:#6B7280;line-height:1.6">No PO without complete vendor KYC. No dispatch without delivery address. No dispatch without tax invoice sent. No new orders if client has 30d+ overdue invoice.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALL SCREENS -->
+<div class="screens-section" id="screens">
+
+  <!-- BACKEND PORTAL -->
+  <div class="portal-group" id="backend-portal">
+    <div class="portal-group-header">
+      <div class="portal-group-icon" style="background:#EEF2F8">🏢</div>
+      <div>
+        <div class="portal-group-title">Gift Studio Backend Portal</div>
+        <div class="portal-group-sub">Founder · BD Admin · BD Exec · Ops Manager · Branding · Accounts · Data Analyst</div>
+      </div>
+    </div>
+    <div class="screens-grid" id="grid-backend"></div>
+  </div>
+
+  <!-- PROCUREMENT PORTAL -->
+  <div class="portal-group" id="procurement-portal">
+    <div class="portal-group-header">
+      <div class="portal-group-icon" style="background:#FEF9EF">📦</div>
+      <div>
+        <div class="portal-group-title">Samples & Procurement Portal</div>
+        <div class="portal-group-sub">Ops Manager · PD Admin · PD Exec · Founder/Admin</div>
+      </div>
+    </div>
+    <div class="screens-grid" id="grid-procurement"></div>
+  </div>
+
+  <!-- CUSTOMER PORTAL -->
+  <div class="portal-group" id="customer-portal">
+    <div class="portal-group-header">
+      <div class="portal-group-icon" style="background:#ECFDF5">👤</div>
+      <div>
+        <div class="portal-group-title">Customer Portal — B2B Buyers</div>
+        <div class="portal-group-sub">Corporate clients · Celebrations buyers · D2C retail customers</div>
+      </div>
+    </div>
+    <div class="screens-grid" id="grid-customer"></div>
+  </div>
+
+  <!-- PRODUCT LAUNCH -->
+  <div class="portal-group" id="launch-module">
+    <div class="portal-group-header">
+      <div class="portal-group-icon" style="background:#EDE9FE">🚀</div>
+      <div>
+        <div class="portal-group-title">Product Ideation → Launch Pipeline</div>
+        <div class="portal-group-sub">PD Manager · Branding Manager · Data Analyst · Founder/Admin</div>
+      </div>
+    </div>
+    <div class="screens-grid" id="grid-launch"></div>
+  </div>
+
+</div>
+
+<!-- ROLES -->
+<div class="section" id="roles" style="padding-top:0">
+  <div class="section-title">User roles & permissions</div>
+  <div class="section-sub">9 roles. Access enforced at API level — not just the UI.</div>
+  <div class="roles-table-wrap">
+    <table class="roles-table">
+      <thead><tr><th>Role</th><th>Portal access</th><th>Lands on</th><th>Data scope</th><th>Can approve</th></tr></thead>
+      <tbody>
+        <tr><td><span class="role-badge" style="background:#2C3E6B;color:#fff">Founder / Admin</span></td><td>All portals</td><td>Founder Dashboard</td><td>Everything — all channels, reps, financials</td><td>All stage gates. Complete override.</td></tr>
+        <tr><td><span class="role-badge" style="background:#1A7A5E;color:#fff">BD Admin</span></td><td>Backend Portal</td><td>Team Dashboard (full team)</td><td>All orders + customers in BD team</td><td>PIs above ₹1L. Can close orders.</td></tr>
+        <tr><td><span class="role-badge" style="background:#2563EB;color:#fff">BD Exec</span></td><td>Backend Portal</td><td>Team Dashboard (personal)</td><td>Own assigned orders + clients only</td><td>None. Cannot override gates.</td></tr>
+        <tr><td><span class="role-badge" style="background:#7C3AED;color:#fff">PD Admin</span></td><td>Procurement + Launch</td><td>Product Launch Pipeline</td><td>All products, samples, launch sheets</td><td>Samples for catalogue. Submit to founder.</td></tr>
+        <tr><td><span class="role-badge" style="background:#9CA3AF;color:#fff">PD Exec</span></td><td>Procurement Portal</td><td>Sample Tracker</td><td>Assigned products + samples only</td><td>None.</td></tr>
+        <tr><td><span class="role-badge" style="background:#D4890A;color:#fff">Branding Admin</span></td><td>Backend + Launch</td><td>Offering Builder</td><td>Offering builder, assets, launch content</td><td>Mark brand assets as ready.</td></tr>
+        <tr><td><span class="role-badge" style="background:#E5E7EB;color:#374151">Branding Exec</span></td><td>Backend (limited)</td><td>Offering Builder</td><td>Offering builder only. No financials.</td><td>None.</td></tr>
+        <tr><td><span class="role-badge" style="background:#E5E7EB;color:#374151">Data Analyst</span></td><td>All portals (read-only)</td><td>Founder Dashboard</td><td>Full read-only + upload access</td><td>None. Uploads only.</td></tr>
+        <tr><td><span class="role-badge" style="background:#E5E7EB;color:#374151">Accounts</span></td><td>Backend (finance only)</td><td>Collections Tracker</td><td>Collections, invoices, expenses, P&L</td><td>Mark invoice as paid.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- STATUSES -->
+<div class="section" id="statuses" style="padding-top:0">
+  <div class="section-title">Status systems</div>
+  <div class="section-sub">All statuses and stages used across the portal — consistent everywhere.</div>
+  <div class="status-grid">
+    <div class="status-card">
+      <h4>Order pipeline (9 stages)</h4>
+      <div class="status-chips">
+        <span class="chip chip-grey">1 · Query received</span>
+        <span class="chip chip-grey">2 · Brief &amp; catalogue</span>
+        <span class="chip chip-blue">3 · Offering list sent</span>
+        <span class="chip chip-amb">4 · PI raised &amp; accepted ✓</span>
+        <span class="chip chip-amb">5 · Execution &amp; production</span>
+        <span class="chip chip-red">6 · Ready to dispatch</span>
+        <span class="chip chip-grn">7 · Dispatched + invoice</span>
+        <span class="chip chip-grn">8 · Review &amp; brand assets</span>
+        <span class="chip chip-grn">9 · Payment collected</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <h4>Customer journey stages</h4>
+      <div class="status-chips">
+        <span class="chip chip-grey">New prospect</span>
+        <span class="chip chip-blue">Contacted</span>
+        <span class="chip chip-blue">Meeting done</span>
+        <span class="chip chip-amb">Proposal sent</span>
+        <span class="chip chip-pur">Negotiating</span>
+        <span class="chip chip-grn">Converted ✓</span>
+        <span class="chip chip-red">Lost</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <h4>Customer tiers (by LTV)</h4>
+      <div class="status-chips">
+        <span class="chip chip-grey">Prospect — no order</span>
+        <span class="chip" style="background:#FAECE7;color:#712B13">Bronze — ₹1–2.5L</span>
+        <span class="chip" style="background:#D3D1C7;color:#2C2C2A">Silver — ₹2.5–7L</span>
+        <span class="chip" style="background:#FAC775;color:#412402">◆ Gold — ₹7–15L</span>
+        <span class="chip" style="background:#B5D4F4;color:#042C53">Platinum — ₹15–30L</span>
+        <span class="chip" style="background:#CECBF6;color:#26215C">◆◆ Diamond — ₹30L+</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <h4>Sample statuses</h4>
+      <div class="status-chips">
+        <span class="chip chip-blue">Requested</span>
+        <span class="chip chip-amb">In transit</span>
+        <span class="chip chip-grn">Received</span>
+        <span class="chip chip-pur">Shown to client</span>
+        <span class="chip chip-grn">Client approved ✓</span>
+        <span class="chip chip-red">Client rejected</span>
+        <span class="chip chip-grn">Approved for catalogue ✓</span>
+        <span class="chip chip-red">Rejected — quality issue</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <h4>Purchase order statuses</h4>
+      <div class="status-chips">
+        <span class="chip chip-grey">Draft</span>
+        <span class="chip chip-blue">Sent to vendor</span>
+        <span class="chip chip-blue">Confirmed</span>
+        <span class="chip chip-amb">In production</span>
+        <span class="chip chip-amb">Dispatched</span>
+        <span class="chip chip-grn">Received ✓</span>
+        <span class="chip chip-grn">QC passed ✓</span>
+        <span class="chip chip-red">QC failed</span>
+        <span class="chip chip-red">Delayed</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <h4>KYC &amp; collections</h4>
+      <div class="status-chips">
+        <span class="chip chip-grn">KYC Verified ✓</span>
+        <span class="chip chip-amb">KYC Pending</span>
+        <span class="chip chip-red">KYC Incomplete — PO blocked</span>
+        <span class="chip chip-grey" style="margin-top:6px">Invoice pending</span>
+        <span class="chip chip-amb">Partially paid</span>
+        <span class="chip chip-red">Overdue</span>
+        <span class="chip chip-grn">Fully paid ✓</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT STEPS / BUILD GUIDE -->
+<div class="steps-section" id="nextsteps">
+  <div class="steps-inner">
+    <div class="steps-title">How to build this — no tech experience needed</div>
+    <div class="steps-sub">Step-by-step guide using AI tools. You don't need to write code yourself.</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Set up your database</div>
+        <div class="step-desc">Go to supabase.com. Create a free account. Create a new project. This is your database — it stores all orders, customers, and users.</div>
+        <span class="step-tool">🛠 Supabase (free)</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Give the blueprint to an AI builder</div>
+        <div class="step-desc">Open Claude Code or Cursor. Say: "Build the RCasa Gift Studio Backend Portal based on this blueprint document." Paste the full blueprint PDF text.</div>
+        <span class="step-tool">🤖 Claude Code / Cursor</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Use Retool for the internal portal</div>
+        <div class="step-desc">Go to retool.com. Connect your Supabase database. Use AI-assisted drag-and-drop to build each screen. Show it the screen designs from this website.</div>
+        <span class="step-tool">🔧 Retool (low-code)</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Set up email sending</div>
+        <div class="step-desc">Go to sendgrid.com. Create a free account. Connect giftstudio@rcasa.in as the sender. All 22 email templates are already defined in the blueprint.</div>
+        <span class="step-tool">📧 SendGrid (free tier)</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">05</div>
+        <div class="step-title">Build the customer portal</div>
+        <div class="step-desc">Go to softr.io. Connect your Supabase database. Build the client-facing portal (Screen 10) with no code. Softr is designed for exactly this use case.</div>
+        <span class="step-tool">🌐 Softr (no-code)</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">06</div>
+        <div class="step-title">Host this website on GitHub</div>
+        <div class="step-desc">Upload the index.html file to GitHub. Turn on GitHub Pages in Settings → Pages. Your portal documentation website is live — free, forever.</div>
+        <span class="step-tool">🐙 GitHub Pages (free)</span>
+      </div>
+    </div>
+    <div style="margin-top:40px;background:rgba(255,255,255,.1);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,.15)">
+      <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:12px">📋 The exact prompt to give Claude Code or Cursor</div>
+      <div style="background:rgba(0,0,0,.3);border-radius:8px;padding:16px;font-family:monospace;font-size:12px;color:#A7F3D0;line-height:1.8">
+        "I want to build the Gift Studio Backend Portal for RCasa.<br>
+        Tech stack: Next.js frontend, Supabase backend (PostgreSQL + Auth + Storage).<br>
+        Start with: (1) Authentication with 9 roles, (2) Team Dashboard screen,<br>
+        (3) Customer Database screen, (4) Order Detail with stage gates.<br>
+        Here is the full blueprint: [paste blueprint document text].<br>
+        Build the database schema first using the tables in Section 6.<br>
+        Then build the RBAC middleware. Then the Team Dashboard."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>RCasa — Gift Studio by RCasa</strong></p>
+  <p>SLS Retail Supermart Pvt. Ltd. · Greater Kailash II, New Delhi</p>
+  <p>r-casa.in · @rcasaofficial · Designed in Claude.ai · April 2026</p>
+  <p style="margin-top:8px;color:rgba(255,255,255,.2)">Confidential — Internal portal blueprint document</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title">Screen</div>
+        <div class="modal-meta" id="modal-meta"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <iframe class="modal-iframe" id="modal-iframe" src="about:blank"></iframe>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-nav">
+        <button onclick="navScreen(-1)">← Previous</button>
+        <button onclick="navScreen(1)">Next →</button>
+      </div>
+      <button class="modal-close" style="background:#F3F4F6;color:#374151;border:1px solid #E5E7EB;border-radius:6px;width:auto;padding:6px 16px;font-size:12px;font-weight:600" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── screen data ────────────────────────────────────────────────────────────
+const SCREENS = [
+  {id:'01',title:'Founder Dashboard',module:'Analytics & Overview',portal:'Backend Portal',users:'Founder/Admin only',desc:'Full business view: revenue by channel, P&L, alerts, conversion funnel, meetings progress ring. Date filter 7d–1yr.',tags:['Admin only','Analytics'],grid:'backend'},
+  {id:'02',title:'Team Dashboard',module:'Sales Operations',portal:'Backend Portal',users:'BD Admin + BD Exec',desc:'Personalised per rep. Alert banner, 4 KPIs, active order table, task checklist, collections. BD Exec sees own clients only.',tags:['BD team'],grid:'backend'},
+  {id:'03',title:'Customer & Prospect Database',module:'CRM',portal:'Backend Portal',users:'All BD roles',desc:'CRM list with conversion funnel. Customers (142) + Prospects (67) tabs. Tier badges, LTV, event alerts, payment status.',tags:['CRM','Conversion funnel'],grid:'backend'},
+  {id:'04',title:'Customer Profile',module:'CRM',portal:'Backend Portal',users:'BD Admin + BD Exec',desc:'360-degree account: journey timeline, event calendar, intelligence, order history, document vault, email composer (11 templates).',tags:['CRM','Email composer'],grid:'backend'},
+  {id:'05',title:'Order Detail — PI & Execution',module:'Order Management',portal:'Backend Portal',users:'BD Exec + Ops + Accounts',desc:'9-stage pipeline with hard stage gates. PI table with GST. Execution task tracker. Delivery address gate. Comms log.',tags:['Stage gates','PI engine'],grid:'backend'},
+  {id:'06',title:'Pricing Calculator',module:'Pricing',portal:'Backend Portal',users:'BD Exec + BD Admin',desc:'Buy side: MRP + discount toggle + GST per item. Sell side: 8 markup buttons with real-time margin. Quote PDF or PI output.',tags:['Calculator','PDF output'],grid:'backend'},
+  {id:'07',title:'Product Offering Builder',module:'Offering Management',portal:'Backend Portal',users:'BD + Branding roles',desc:'Auto mode: filter master SKU file by budget/category. Drag-to-reorder. Search any SKU. Tags. Download or email PDF.',tags:['PDF generator','SKU filter'],grid:'backend'},
+  {id:'08',title:'Collections Tracker',module:'Finance & Collections',portal:'Backend Portal',users:'Accounts + BD + Founder',desc:'KPIs + aging buckets (current/1–15d/16–30d/31–60d/60d+). Expandable rows with payment log. 4-stage reminder engine.',tags:['Finance','Automations'],grid:'backend'},
+  {id:'09',title:'Shipping Calculator',module:'Logistics',portal:'Backend Portal',users:'BD Exec + Ops Manager',desc:'Volumetric vs gross weight. Chargeable = higher of the two. Multi-courier table with zone rates. Winner highlighted.',tags:['Calculator','Logistics'],grid:'backend'},
+  {id:'14',title:'Email Composer',module:'Communications',portal:'Backend Portal',users:'All BD roles',desc:'11 pre-built templates, one click to load. Auto-populates all contacts. Quick-attach order documents. Auto-logs on send.',tags:['Email','11 templates'],grid:'backend'},
+  {id:'15',title:'Collections — Expanded Row',module:'Finance & Collections',portal:'Backend Portal',users:'Accounts + BD + Founder',desc:'Expanded view for overdue invoice. Payment breakdown, follow-up log, new contact form, escalate to founder, order block.',tags:['Finance','Escalation'],grid:'backend'},
+  {id:'11',title:'Samples & Procurement Portal',module:'Procurement',portal:'Procurement Portal',users:'Ops Manager + PD team',desc:'4 tabs: Sample tracker (status pipeline), Purchase orders with delay alerts, QC receipt, Vendor database with KYC badges.',tags:['Procurement','Vendor DB'],grid:'procurement'},
+  {id:'12',title:'Vendor Profile — KYC & Comms',module:'Vendor Management',portal:'Procurement Portal',users:'Ops Manager + PD team',desc:'4-tab vendor record. KYC document vault: GST/PAN/Bank/ID required. Hard gate — no PO without all 4. Star rating. Email (8 templates).',tags:['KYC gate','4 tabs'],grid:'procurement'},
+  {id:'13',title:'QC Goods Receipt',module:'Procurement',portal:'Procurement Portal',users:'Ops Manager',desc:'7-section digital QC form based on SLS Fulfillment template. Per-SKU checks with auto qty-match. Outcome selector. PDF.',tags:['QC','SLS template'],grid:'procurement'},
+  {id:'10',title:'Customer Portal — B2B Buyers',module:'Client Self-Service',portal:'Customer Portal',users:'Corporate clients + celebrations buyers',desc:'Client-facing portal. Welcome banner + loyalty. Active order with 5-step tracking (live sync from backend). Invoice download.',tags:['Client-facing','Live sync'],grid:'customer'},
+  {id:'16',title:'Product Ideation → Launch Pipeline',module:'Product Development',portal:'Product Launch Module',users:'PD Manager + Founder',desc:'9-stage pipeline: idea to live listing. Competitor research table. Per-channel content (Website/Amazon/Corporate). Founder approval gate.',tags:['9 stages','Launch sheet'],grid:'launch'},
+];
+
+let currentIdx = 0;
+
+// ── build screen cards ─────────────────────────────────────────────────────
+const tagColors = {
+  'Admin only':'background:#2C3E6B;color:#fff',
+  'Analytics':'background:#DBEAFE;color:#1E40AF',
+  'BD team':'background:#D1FAE5;color:#065F46',
+  'CRM':'background:#EDE9FE;color:#5B21B6',
+  'Conversion funnel':'background:#FEF3C7;color:#92400E',
+  'Email composer':'background:#FEF9EF;color:#854F0B',
+  'Stage gates':'background:#FEE2E2;color:#991B1B',
+  'PI engine':'background:#FEE2E2;color:#991B1B',
+  'Calculator':'background:#ECFDF5;color:#065F46',
+  'PDF output':'background:#ECFDF5;color:#065F46',
+  'PDF generator':'background:#ECFDF5;color:#065F46',
+  'SKU filter':'background:#DBEAFE;color:#1E40AF',
+  'Finance':'background:#FEF3C7;color:#92400E',
+  'Automations':'background:#EDE9FE;color:#5B21B6',
+  'Logistics':'background:#DBEAFE;color:#1E40AF',
+  'Email':'background:#D1FAE5;color:#065F46',
+  '11 templates':'background:#FEF9EF;color:#854F0B',
+  'Escalation':'background:#FEE2E2;color:#991B1B',
+  'Procurement':'background:#FEF3C7;color:#92400E',
+  'Vendor DB':'background:#EEF2F8;color:#2C3E6B',
+  'KYC gate':'background:#FEE2E2;color:#991B1B',
+  '4 tabs':'background:#F3F4F6;color:#6B7280',
+  'QC':'background:#FEF3C7;color:#92400E',
+  'SLS template':'background:#F3F4F6;color:#6B7280',
+  'Client-facing':'background:#D1FAE5;color:#065F46',
+  'Live sync':'background:#ECFDF5;color:#065F46',
+  '9 stages':'background:#EDE9FE;color:#5B21B6',
+  'Launch sheet':'background:#EDE9FE;color:#5B21B6',
+};
+
+SCREENS.forEach((s, i) => {
+  const grid = document.getElementById(`grid-${s.grid}`);
+  if (!grid) return;
+
+  const tags = s.tags.map(t => {
+    const style = tagColors[t] || 'background:#F3F4F6;color:#6B7280';
+    return `<span class="meta-tag" style="${style}">${t}</span>`;
+  }).join('');
+
+  const card = document.createElement('div');
+  card.className = 'screen-card';
+  card.onclick = () => openModal(i);
+  card.innerHTML = `
+    <div class="screen-preview">
+      <iframe src="screens/screen_${s.id}.html" scrolling="no" tabindex="-1"></iframe>
+      <div class="preview-overlay"></div>
+      <span class="screen-badge">S${s.id}</span>
+      <span class="screen-expand">Click to expand ↗</span>
+    </div>
+    <div class="screen-info">
+      <h4>${s.title}</h4>
+      <p>${s.desc}</p>
+      <div class="screen-meta">${tags}</div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// ── modal ──────────────────────────────────────────────────────────────────
+function openModal(idx) {
+  currentIdx = idx;
+  const s = SCREENS[idx];
+  document.getElementById('modal-title').textContent = s.title;
+  document.getElementById('modal-meta').textContent = `${s.module} · ${s.portal} · ${s.users}`;
+  document.getElementById('modal-iframe').src = `screens/screen_${s.id}.html`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-iframe').src = 'about:blank';
+  document.body.style.overflow = '';
+}
+
+function navScreen(dir) {
+  currentIdx = (currentIdx + dir + SCREENS.length) % SCREENS.length;
+  openModal(currentIdx);
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowRight') navScreen(1);
+  if (e.key === 'ArrowLeft') navScreen(-1);
+});
+
+// ── active nav on scroll ───────────────────────────────────────────────────
+const sections = ['overview','flow','screens','roles','statuses','nextsteps'];
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 80) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+  });
+});
+</script>
+</body>
+</html>
